@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jake Bana-ag portfolio</title>
+<meta name="claude:search" content="A one-page portfolio for a senior test engineer and QA lead. Visitors read a short intro, a testing workflow, selected work, a career timeline drawn as bars across the years, and a grouped skills list. Deep navy design with sky blue and pink accents and an illustration of a magnifying glass catching a bug on web and mobile screens. Also known as a QA resume site or personal CV page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sea:#0a2540;--deep:#071a2e;--sky:#8fd3ff;--pink:#ff5c8a;--white:#fff;
+--paper:light-dark(#ffffff,#0d2c4b);--pink2:light-dark(#d93a6a,#ff7fa3);--ink:light-dark(#0a2540,#eaf4fc);--mute:light-dark(#4a5e74,#a9c2d8);--line:light-dark(#dbe4ee,#1f4469)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--sea);color:var(--white);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.05;font-weight:300}
+h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:12px}
+h3{font-size:21px;font-weight:600;line-height:1.25}
+p{margin:0}
+.lede{color:#c6dcee;max-width:62ch;font-size:17px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:4px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(10,37,64,.92);backdrop-filter:blur(8px);border-bottom:1px solid #16395d}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav b{font-weight:700;font-size:17px;margin-right:auto}
+nav b span{color:var(--sky)}
+nav .links{display:flex;gap:4px;overflow-x:auto}
+nav .links a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;color:#d4e6f5;font-weight:500}
+nav .links a:hover{background:#143a61;color:#fff}
+
+/* hero */
+.hero{background:radial-gradient(ellipse at 78% 40%,#14406b 0,var(--sea) 60%);padding-top:clamp(28px,5vw,64px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.who{color:var(--sky);font-weight:600;font-size:17px;margin-bottom:14px}
+.hero h1{font-size:clamp(44px,7.4vw,96px);letter-spacing:-.02em;margin-bottom:20px}
+.hero h1 span,nav b{white-space:nowrap}
+.hero .lede{margin-bottom:28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--sky)}
+.btn.main{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn.main:hover{background:#ff7aa0}
+.btn:not(.main):hover{background:#143a61}
+.facts{display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,48px);margin-top:36px;padding-top:24px;border-top:1px solid #1d4670}
+.facts div{font-size:14px;color:#a9c2d8;line-height:1.3}
+.facts strong{display:block;font-size:clamp(30px,3.4vw,42px);font-weight:300;color:#fff;line-height:1.1}
+.art svg{width:100%;height:auto;display:block}
+
+/* flow */
+.flow{background:var(--deep);padding-block:28px}
+.flow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;counter-reset:s}
+.flow li{position:relative;padding:14px 14px 14px 16px;background:#0e2a47;border-radius:10px;font-size:15px;line-height:1.3}
+.flow li b{display:block;color:#fff;font-weight:600;font-size:16px}
+.flow li span{color:#9fbad3;font-size:14px}
+.flow li.hit{background:var(--pink)}
+.flow li.hit span{color:#ffe3eb}
+.flow .cap{color:var(--sky);font-weight:600;margin-bottom:12px}
+
+/* work */
+.work{background:var(--paper);color:var(--ink)}
+.work .lede{color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:36px}
+.card{border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:12px}
+.card .meta{font-size:14px;color:var(--pink2);font-weight:600}
+.card p{color:var(--mute)}
+.card ul{margin:0;padding-left:18px;color:var(--ink)}
+.card li{margin-bottom:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:13px;padding:4px 10px;border-radius:999px;background:light-dark(#e8f4fd,#163d66);color:light-dark(#0a3a63,#cfe8fb);font-weight:500}
+
+/* timeline */
+.career .lede{margin-bottom:36px}
+.axis,.row{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:center}
+.axis{font-size:13px;color:#8fb0cc;margin-bottom:8px}
+.ticks{position:relative;height:18px}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.rows{border-top:1px solid #1d4670}
+.row{padding:16px 0;border-bottom:1px solid #1d4670}
+.row h3{font-size:18px}
+.row .co{color:#a9c2d8;font-size:15px}
+.track{position:relative;height:30px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/12 - 1px),#163a5e calc(100%/12 - 1px) calc(100%/12))}
+.bar{position:absolute;top:5px;height:20px;border-radius:6px;background:var(--sky);display:flex;align-items:center;padding:0 8px;font-size:13px;font-weight:600;color:var(--sea);white-space:nowrap}
+.bar.now{background:var(--pink);color:#fff}
+.row .what{grid-column:2;color:#c6dcee;font-size:15px;max-width:80ch}
+.row .what li{margin-bottom:2px}
+.row ul{margin:6px 0 0;padding-left:18px}
+
+/* skills */
+.skills{background:var(--deep)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin-top:32px}
+.grid h3{color:var(--sky);font-size:17px;margin-bottom:10px}
+.grid ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.grid li{padding:7px 12px;border:1px solid #23507c;border-radius:8px;font-size:15px}
+.grid li.key{background:var(--sky);border-color:var(--sky);color:var(--sea);font-weight:600}
+
+footer{background:var(--deep);color:#8fb0cc;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+footer.band{padding-block:24px}
+
+@media(max-width:900px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}
+ .art{max-width:560px}
+ .flow ol{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .cards,.grid{grid-template-columns:minmax(0,1fr)}
+ .axis,.row{grid-template-columns:minmax(0,1fr);gap:8px}
+ .axis>div:first-child{display:none}
+ .row .what{grid-column:1}
+}
+@media(max-width:520px){.flow ol{grid-template-columns:repeat(2,minmax(0,1fr))}nav .links a{padding:10px 8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lens{animation:none!important}}
+@keyframes hover{50%{transform:translate(4px,-6px)}}
+.lens{animation:hover 5s ease-in-out infinite}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+ <div class="wrap">
+  <b>Jake Bana-ag<span>.</span></b>
+  <div class="links">
+   <a href="#work">Work</a><a href="#career">Career</a><a href="#skills">Skills</a>
+  </div>
+ </div>
+</nav>
+
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <p class="who">Senior Test Engineer · Philippines · Remote</p>
+   <h1>Jake <span>Bana-ag</span></h1>
+   <p class="lede">I test web and mobile applications end to end — functional, regression, integration and UI — and automate the critical paths with Playwright and AI-assisted tooling. Before QA I spent four years building software, so I read code, talk to developers in their language, and file defects they can fix on the first try.</p>
+   <div class="cta">
+    <a class="btn main" href="#work">See selected work</a>
+    <a class="btn" href="#career">View career</a>
+   </div>
+   <div class="facts">
+    <div><strong>11+ yrs</strong>in software since 2015</div>
+    <div><strong>7 roles</strong>across 5 companies</div>
+    <div><strong>Dev → QA</strong>builder turned breaker</div>
+   </div>
+  </div>
+
+  <div class="art" aria-hidden="true">
+   <svg viewBox="0 0 560 460" font-family="Hanken Grotesk, system-ui, sans-serif">
+    <defs>
+     <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a4a7a"/><stop offset="1" stop-color="#113659"/></linearGradient>
+     <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d5288"/><stop offset="1" stop-color="#123a62"/></linearGradient>
+     <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd3ff" stop-opacity=".35"/><stop offset="1" stop-color="#8fd3ff" stop-opacity=".08"/></linearGradient>
+     <clipPath id="lensclip"><circle cx="0" cy="0" r="66"/></clipPath>
+    </defs>
+    <circle cx="300" cy="220" r="200" fill="#12406c" opacity=".45"/>
+    <ellipse cx="280" cy="428" rx="240" ry="18" fill="#061a2e" opacity=".7"/>
+
+    <!-- browser -->
+    <g>
+     <rect x="16" y="54" width="380" height="290" rx="16" fill="#061a2e" transform="translate(8 10)"/>
+     <rect x="16" y="54" width="380" height="290" rx="16" fill="url(#g1)"/>
+     <path d="M32 54h348a16 16 0 0 1 16 16v20H16V70a16 16 0 0 1 16-16z" fill="#0d2d4d"/>
+     <circle cx="38" cy="72" r="5" fill="#ff5c8a"/><circle cx="54" cy="72" r="5" fill="#8fd3ff"/><circle cx="70" cy="72" r="5" fill="#ffffff" opacity=".6"/>
+     <rect x="92" y="64" width="250" height="16" rx="8" fill="#163f69"/>
+     <text x="104" y="76" font-size="11" fill="#8fb0cc">app.example / checkout</text>
+     <rect x="40" y="108" width="150" height="14" rx="4" fill="#ffffff" opacity=".9"/>
+     <rect x="40" y="130" width="230" height="8" rx="4" fill="#8fb0cc" opacity=".6"/>
+     <rect x="40" y="160" width="330" height="34" rx="8" fill="#0d2d4d" stroke="#2a5f92"/>
+     <rect x="40" y="206" width="330" height="34" rx="8" fill="#0d2d4d" stroke="#ff5c8a" stroke-width="2"/>
+     <rect x="40" y="252" width="160" height="34" rx="8" fill="#0d2d4d" stroke="#2a5f92"/>
+     <rect x="40" y="300" width="120" height="30" rx="15" fill="#8fd3ff"/>
+     <text x="72" y="320" font-size="13" font-weight="700" fill="#0a2540">Pay now</text>
+     <rect x="54" y="173" width="90" height="8" rx="4" fill="#8fb0cc" opacity=".5"/>
+     <rect x="54" y="265" width="60" height="8" rx="4" fill="#8fb0cc" opacity=".5"/>
+     <text x="24" y="40" font-size="14" font-weight="600" fill="#8fd3ff">Web</text>
+    </g>
+
+    <!-- phone -->
+    <g>
+     <rect x="364" y="140" width="164" height="280" rx="26" fill="#061a2e" transform="translate(8 8)"/>
+     <rect x="364" y="140" width="164" height="280" rx="26" fill="url(#g2)"/>
+     <rect x="376" y="156" width="140" height="248" rx="16" fill="#0b2744"/>
+     <rect x="426" y="162" width="40" height="6" rx="3" fill="#061a2e"/>
+     <text x="390" y="194" font-size="12" font-weight="700" fill="#fff">Test run</text>
+     <g font-size="12" fill="#cfe2f2">
+      <rect x="388" y="206" width="116" height="30" rx="8" fill="#123a62"/>
+      <text x="398" y="225">Sign in</text><path d="M484 216l5 5 9-10" stroke="#8fd3ff" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="388" y="242" width="116" height="30" rx="8" fill="#123a62"/>
+      <text x="398" y="261">Search</text><path d="M484 252l5 5 9-10" stroke="#8fd3ff" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="388" y="278" width="116" height="30" rx="8" fill="#123a62"/>
+      <text x="398" y="297">Cart</text><path d="M484 288l5 5 9-10" stroke="#8fd3ff" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="388" y="314" width="116" height="30" rx="8" fill="#ff5c8a"/>
+      <text x="398" y="333" fill="#fff" font-weight="700">Checkout</text><path d="M484 324l10 10M494 324l-10 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      <rect x="388" y="350" width="116" height="30" rx="8" fill="#123a62"/>
+      <text x="398" y="369">Retest</text><circle cx="490" cy="365" r="5" fill="none" stroke="#8fd3ff" stroke-width="2.5"/>
+     </g>
+     <text x="456" y="132" font-size="14" font-weight="600" fill="#8fd3ff">Mobile</text>
+    </g>
+
+    <!-- magnifier with bug -->
+    <g class="lens">
+     <g transform="translate(250 222)">
+      <line x1="48" y1="48" x2="104" y2="104" stroke="#061a2e" stroke-width="22" stroke-linecap="round" transform="translate(5 6)"/>
+      <line x1="48" y1="48" x2="104" y2="104" stroke="#ffffff" stroke-width="18" stroke-linecap="round"/>
+      <line x1="52" y1="52" x2="100" y2="100" stroke="#cfe2f2" stroke-width="6" stroke-linecap="round"/>
+      <circle r="66" fill="#0a2540" opacity=".55"/>
+      <g clip-path="url(#lensclip)">
+       <rect x="-80" y="-30" width="200" height="50" rx="10" fill="#0d2d4d" stroke="#ff5c8a" stroke-width="3"/>
+       <!-- bug -->
+       <g transform="translate(-4 -4) rotate(-18)">
+        <g stroke="#ff5c8a" stroke-width="3.5" stroke-linecap="round">
+         <path d="M-12 -8l-14-10M-14 2h-17M-12 12l-14 10M12 -8l14-10M14 2h17M12 12l14 10M-5 -22l-7-12M5 -22l7-12"/>
+        </g>
+        <ellipse cx="0" cy="4" rx="16" ry="21" fill="#ff5c8a"/>
+        <path d="M0 -16v41" stroke="#a8204b" stroke-width="2.5"/>
+        <path d="M-16 4a16 21 0 0 1 9-18" stroke="#ffd0dd" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="0" cy="-19" r="8" fill="#d93a6a"/>
+       </g>
+      </g>
+      <circle r="66" fill="url(#glass)"/>
+      <circle r="66" fill="none" stroke="#ffffff" stroke-width="10"/>
+      <path d="M-44 -38a58 58 0 0 1 40-22" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+     </g>
+    </g>
+    <g>
+     <rect x="118" y="374" width="142" height="32" rx="16" fill="#ff5c8a"/>
+     <text x="134" y="395" font-size="14" font-weight="700" fill="#fff">Defect caught</text>
+     <path d="M200 374l24-28" stroke="#ff5c8a" stroke-width="3"/>
+    </g>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<section class="flow band" aria-label="How I test">
+ <div class="wrap">
+  <p class="cap">How a feature moves through my hands</p>
+  <ol id="flow"></ol>
+ </div>
+</section>
+
+<section class="band work" id="work">
+ <div class="wrap">
+  <h2>Selected work</h2>
+  <p class="lede">Four chapters that show the range: hands-on automation, leading a QA team, building a test suite from scratch, and the support and development years that taught me where software actually fails.</p>
+  <div class="cards" id="cards"></div>
+ </div>
+</section>
+
+<section class="band career" id="career">
+ <div class="wrap">
+  <h2>Eleven years, one direction</h2>
+  <p class="lede">From building systems at Ionics-EMS to leading QA at MarCoPay and owning test quality at Remy InfoSource — each step moved closer to the question I care about most: does it really work for the person using it?</p>
+  <div class="axis"><div></div><div class="ticks" id="ticks"></div></div>
+  <div class="rows" id="rows"></div>
+ </div>
+</section>
+
+<section class="band skills" id="skills">
+ <div class="wrap">
+  <h2>Toolkit</h2>
+  <p class="lede">Highlighted tools are the ones I use every week right now.</p>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+
+<footer class="band">
+ <div class="wrap">
+  <span>© 2026 Jake Bana-ag</span>
+  <span>Senior Test Engineer · Philippines</span>
+ </div>
+</footer>
+
+<script>
+{
+const flow=[
+ ['Requirements','Clarify gaps with devs & stakeholders'],
+ ['Test design','Cases from user stories & acceptance criteria'],
+ ['Automate','Playwright + Claude Code on critical flows'],
+ ['Defect','Clear, reproducible defect reports',1],
+ ['Retest','Verify the fix with the developer'],
+ ['Release','Post-deployment validation']
+];
+document.getElementById('flow').innerHTML=flow.map(([b,s,h])=>`<li${h?' class="hit"':''}><b>${b}</b><span>${s}</span></li>`).join('');
+
+const cards=[
+ {meta:'Remy InfoSource · 2023 – now',t:'AI-assisted test automation',p:'Brought AI tooling into day-to-day QA to cut repetitive manual testing on critical user workflows.',
+  l:['Built browser-based test automation with Playwright and Claude Code','Used OpenAI Codex and Claude Code in VS Code for code analysis and faster test development','End-to-end testing of web and mobile apps, plus release and post-deployment validation'],
+  tags:['Playwright','Claude Code','OpenAI Codex']},
+ {meta:'MarCoPay Group · 2022',t:'Leading a QA team',p:'Senior supervisor for the QA team — owning delivery, standards and the quality story told to management.',
+  l:['Set up and improved QA processes, testing standards and strategy','Led defect analysis and root-cause investigations with development','Presented results, quality metrics and risks to stakeholders'],
+  tags:['QA leadership','Process','Root cause analysis']},
+ {meta:'Edusuite · 2019 – 2021',t:'Building automation from scratch',p:'Quality engineer and system administrator — testing the product and keeping its infrastructure stable.',
+  l:['Designed and maintained automated scripts in Katalon Studio and Selenium','Ran smoke, sanity and UAT cycles before each release','Supported deployments on AWS, Jenkins and Git'],
+  tags:['Katalon Studio','Selenium','AWS','Jenkins']},
+ {meta:'Ionics-EMS & Ecorenew · 2015 – 2019',t:'The developer and support years',p:'Four years designing and shipping internal business applications, then a stint on the support desk.',
+  l:['Built, debugged and maintained internal applications end to end','Ran IT innovation projects from requirements to rollout','Validated backend data with SQL and resolved incidents within SLA'],
+  tags:['Software development','SQL','Root cause analysis']}
+];
+document.getElementById('cards').innerHTML=cards.map(c=>`<article class="card"><span class="meta">${c.meta}</span><h3>${c.t}</h3><p>${c.p}</p><ul>${c.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="tags">${c.tags.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
+
+const A=2015,B=2027,pos=(y,m)=>((y+(m-1)/12)-A)/(B-A)*100;
+const now=new Date(),ny=now.getFullYear(),nm=now.getMonth()+1;
+const roles=[
+ ['Senior Test Engineer','Remy InfoSource',[2023,1],null,'Jan 2023 – now','End-to-end web & mobile testing, Playwright + AI-assisted automation, release validation.'],
+ ['QA Analyst Senior Supervisor','MarCoPay Group',[2022,7],[2022,12],'Jul – Dec 2022','Led the QA team; set processes, standards and stakeholder reporting.'],
+ ['Senior Test Engineer','Remy InfoSource',[2021,8],[2022,7],'Aug 2021 – Jul 2022','Functional, regression and UI testing; test plans and defect tracking.'],
+ ['Quality Engineer & System Admin','Edusuite',[2019,9],[2021,8],'Sep 2019 – Aug 2021','Katalon/Selenium automation, UAT, and AWS/Jenkins/Git deployment support.'],
+ ['System Support Associate','Ecorenew Philippines',[2019,3],[2019,8],'Mar – Aug 2019','SLA-driven incident resolution, SQL data checks, root-cause analysis.'],
+ ['Software Developer','Ionics-EMS',[2017,3],[2019,1],'Mar 2017 – Jan 2019','Built and maintained internal business applications; code reviews and deployments.'],
+ ['Innovation Engineer','Ionics-EMS',[2015,6],[2017,3],'Jun 2015 – Mar 2017','Ran IT and innovation projects from proposal to rollout and UAT.']
+];
+const t=[];for(let y=A;y<B;y+=2)t.push(`<span style="left:${pos(y,1)}%">${y}</span>`);
+document.getElementById('ticks').innerHTML=t.join('');
+document.getElementById('rows').innerHTML=roles.map(([r,c,s,e,d,w])=>{
+ const l=pos(s[0],s[1]),rr=e?pos(e[0],e[1]):pos(ny,nm),wd=Math.max(rr-l,1.6);
+ return `<div class="row"><div><h3>${r}</h3><div class="co">${c}</div></div><div><div class="track"><div class="bar${e?'':' now'}" style="left:${l}%;width:${wd}%">${wd>14?d:''}</div></div><div class="what" style="margin-top:6px">${wd>14?'':`<strong style="color:#8fd3ff">${d}</strong> · `}${w}</div></div></div>`;
+}).join('');
+
+const skills=[
+ ['Testing',['Functional','Regression','Integration','UI','End-to-end','Exploratory','Smoke & sanity','UAT','Post-deployment validation'],['Functional','Regression','End-to-end']],
+ ['Automation',['Playwright','Selenium','Katalon Studio'],['Playwright']],
+ ['AI-assisted QA',['Claude Code','OpenAI Codex','VS Code'],['Claude Code','OpenAI Codex']],
+ ['Defects & planning',['Test plans','Test cases from user stories','Defect reporting','Reproduction steps'],[]],
+ ['Platform & data',['SQL','AWS','Jenkins','Git'],[]],
+ ['Leadership',['QA team lead','Process & standards','Root cause analysis','Stakeholder reporting'],[]]
+];
+document.getElementById('grid').innerHTML=skills.map(([h,l,k])=>`<div><h3>${h}</h3><ul>${l.map(x=>`<li${k.includes(x)?' class="key"':''}>${x}</li>`).join('')}</ul></div>`).join('');
+}
+</script>
+</body>
+</html>
